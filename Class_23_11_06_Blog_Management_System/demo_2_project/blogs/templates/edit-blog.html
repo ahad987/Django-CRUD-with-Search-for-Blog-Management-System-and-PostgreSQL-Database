@@ -1,0 +1,55 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+<h1>EDIT Blog</h1>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Blog Title</label>
+    <input type="text" id="first_name," name="title" value="{{data.title}}" />
+
+    <label>Author Name</label>
+    <input type="text" id="last_name," name="author_name" value="{{data.author_name}}" />
+
+    <label>Content</label>
+    <input type="text" id="last_name," name="content" value="{{data.content}}" />
+
+    <label>Category</label>
+    <select name="category">
+
+        <option>----</option>
+        <option value="Educational" 
+        {% if data.category == 'Educational' %}
+            selected
+        {% endif %}
+            >Educational</option>
+
+        <option value="Technologies"
+        {% if data.category == 'Technologies' %}
+            selected
+        {% endif %}
+            >Technologies</option>
+
+        <option value="Sports"
+        {% if data.category == 'Sports' %}
+            selected
+        {% endif %}
+            >Sports</option>
+
+    </select>
+    
+    <label>Publish Date</label>
+    <input type="date" id="date_of_birth," name="publish_date" placeholder="Start Date..." value="{{data.publish_date|date:'Y-m-d'}}"/>
+
+    <label>Blog Image</label>
+        {% if data.blog_image %}
+          <img src="{{ data.blog_image.url }}" height="50px" />
+          {% else %} No Image
+        {% endif %}
+        <br>
+    <input type="file" name="blog_image" />
+
+    <input type="submit" value="Submit" />
+  </form>
+{% endblock %}

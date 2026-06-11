@@ -1,0 +1,50 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+<h1>All Blogs List</h1>
+
+<p>
+    <a href="{% url 'add_blog' %}">+ Add New Blog</a>
+</p>
+
+<div class="search-container">
+    <form action="" mathod="GET">
+      <input type="text" name="search" placeholder="Search.." >
+      <button type="submit">Search</i></button>
+      <a href="{% url 'blog_list_page' %}" > Clear</a>
+    </form>
+  </div>
+
+<table>
+    <tr>
+      <th>Serial Number</th>
+      <th>Blog Image</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Category</th>
+      <th>Publish Date</th>
+      <th>Action</th>
+    </tr>
+
+    {% for d in data %}
+
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>
+            {% if d.blog_image %}
+            <img src="{{ d.blog_image.url }}" height="50px" />
+            {% else %} No Image
+          {% endif %}
+        </td>
+        <td>{{ d.title }}</td>
+        <td>{{ d.author_name }}</td>
+        <td>{{ d.category }}</td>
+        <td>{{d.publish_date}}</td>
+        <td>
+          <a href="{% url 'delete_blog' d.id %}">Delete</a> ||
+          <a href="{% url 'edit_blog' d.id %}">Edit</a>
+        </td>
+      </tr>
+    
+    {% endfor %}
+{% endblock %}

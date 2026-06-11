@@ -1,0 +1,22 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+  <h1>All Blogs Showing as Card</h1>
+
+  {% for d in data %}
+  
+  <div class="card">
+    <h4><b>{{ d.title }}</b>   </h4> 
+    <img src="{{ d.blog_image.url }}" alt="Avatar" style="width:100px" />
+    <div class="container">
+      
+      <h3><b>{{ d.author_name }}</b></h3>
+      <p>{{ d.content }}</p>
+      <i>{{ d.publish_date }}</i>
+    </div>
+  </div>
+  <br>
+  
+  {% endfor %}
+{% endblock %}
+

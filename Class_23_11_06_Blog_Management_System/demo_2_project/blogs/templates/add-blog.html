@@ -1,0 +1,36 @@
+{% extends 'master/base.html' %}
+
+{% block main %}
+<h1>ADD NEW Blog</h1>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Blog Title</label>
+    <input type="text" id="first_name," name="title" placeholder="Title..." />
+
+    <label>Author Name</label>
+    <input type="text" id="last_name," name="author_name" placeholder="author_name..." />
+
+    <label>Content</label>
+    <input type="text" id="last_name," name="content" placeholder="content..." />
+
+    <label>Category</label>
+    <select name="category">
+
+        <option>----</option>
+        <option value="Educational">Educational</option>
+        <option value="Technologies">Technologies</option>
+        <option value="Sports">Sports</option>
+
+    </select>
+
+    <label>Blog Image</label>
+    <input type="file" name="blog_image" />
+
+    <label>Publish Date</label>
+    <input type="date" id="publish_date," name="publish_date" placeholder="Publish Date..." />
+
+    <input type="submit" value="Submit" />
+  </form>
+{% endblock %}
